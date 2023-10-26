@@ -62,10 +62,11 @@ const blogCat = [
 ];
 const random = Math.floor(Math.random() * months.length);
 const randomBlogCat = Math.floor(Math.random() * blogCat.length);
-console.log(random, months[random]);
+// console.log(random, months[random]);
 const user = ref(months[random]);
 const postId = ref(10);
 const blogCatName = ref(blogCat[randomBlogCat]);
+const folderDynamic = ref("admin");
 </script>
 
 <template>
@@ -107,10 +108,14 @@ const blogCatName = ref(blogCat[randomBlogCat]);
         >
       </li>
       <li class="nav-item">
-        <NuxtLink to="/user-admin" class="nav-link">User Type</NuxtLink>
+        <NuxtLink :to="`/user-${folderDynamic}`" class="nav-link"
+          >User Type</NuxtLink
+        >
       </li>
       <li class="nav-item">
-        <NuxtLink to="/user-admin/10" class="nav-link">User Type ID</NuxtLink>
+        <NuxtLink :to="`/user-${folderDynamic}/${postId}`" class="nav-link"
+          >User Type ID</NuxtLink
+        >
       </li>
     </ul>
     <hr />
